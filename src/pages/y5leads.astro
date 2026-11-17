@@ -24,7 +24,7 @@ const faqs = [
   { q: 'Where do the leads come from?', a: 'From Y5Media’s own 360° marketing platform, powered by an audience we’ve built over years across every industry in the UAE. No Google. No Meta. No third-party ads.' },
   { q: 'What is a credit?', a: `Credits are how you pay for leads. One credit is one dirham, and a lead costs ${perLeadText()} at the standard rate. Buy credits in a pack and the discount applies straight away.` },
   { q: 'What happens if a lead is wrong?', a: 'Use the Report button on the lead and tell us what was wrong. Our team reviews every report, and approved reports get the credits back.' },
-  { q: 'Which industries does Y5Leads cover?', a: 'Every industry. Whether you’re in real estate, automotive, retail, healthcare or services, Y5Leads matches you with verified customers across the globe.' },
+  { q: 'Which industries does Y5Leads cover?', a: 'Every industry. Whether you’re in real estate, travel, automotive, retail, healthcare or services, Y5Leads matches you with verified customers across the globe.' },
   { q: 'Can I pause a project?', a: 'Yes. Ask for a pause or a restart from the Projects page and our team will action it.' },
   { q: 'Can I try it first?', a: 'Yes. Create your account for free and try our Limited Trial. If you have any questions, contact us through the contact form and our team will get back to you.' },
 ];
@@ -35,7 +35,7 @@ const scale = leadPricing.packs[leadPricing.packs.length - 1];
 const scalePerLead = leadPricing.perLead * (1 - scale.discount / 100);
 const scaleLeads = Math.floor(scale.credits / leadPricing.perLead);
 ---
-<BaseLayout title={products.leads.name} description="Buyer leads for every industry, from property to luxury cars, matched to your projects and delivered straight to your portal, from AED 150 a lead. Report a bad lead for a refund.">
+<BaseLayout title={products.leads.name} description="Buyer leads for every industry, from property and travel to luxury cars, matched to your projects and delivered straight to your portal, from AED 150 a lead. Report a bad lead for a refund.">
   <PageHero
     kicker={`${products.leads.name} · Every industry`}
     title="Verified leads,"

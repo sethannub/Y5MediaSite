@@ -1,5 +1,5 @@
 ---
-// Three sample emails for the Y5Campaigns page, each built the way a real
+// Six sample emails for the Y5Campaigns page, each built the way a real
 // campaign email is: its own brand, layout and type, in an inbox frame that
 // shows the sender line, subject and preview text. The brands are made up.
 ---
@@ -74,6 +74,82 @@
       <div class="hc-foot">DHA licensed facility · Unsubscribe</div>
     </div>
     <figcaption>Healthcare · Clinic offer</figcaption>
+  </figure>
+
+  <figure class="mail" data-reveal>
+    <div class="inbox">
+      <span class="av" style="background:#0E7C86">AS</span>
+      <span class="hd"><b>Azure Sands Resort &amp; Spa</b><span class="subj">3 nights for the price of 2, this winter</span><span class="pre">Your beachfront villa with breakfast and dinner, from AED 1,899…</span></span>
+      <time>Wed</time>
+    </div>
+    <div class="body rs">
+      <div class="rs-top"><span class="rs-logo">Azure Sands<small>Resort &amp; Spa · Ras Al Khaimah</small></span></div>
+      <img src="/images/industries/travel.webp" alt="" width="1000" height="750" loading="lazy" decoding="async" />
+      <div class="rs-copy">
+        <span class="rs-eye">Winter escape package</span>
+        <h3>Stay 3 nights, pay for 2</h3>
+        <p>Wake up by the water in a beachfront villa, with breakfast and dinner every day and a spa treatment for two.</p>
+        <ul class="rs-list">
+          <li><b>3 nights</b>Beachfront villa</li>
+          <li><b>Half board</b>Breakfast and dinner</li>
+          <li><b>Kids stay</b>free, under 12</li>
+        </ul>
+        <div class="rs-price"><span>From</span><b>AED 1,899</b><span>per couple</span></div>
+        <span class="rs-cta">Book the package</span>
+      </div>
+      <div class="rs-foot">Valid for stays until 31 March · Unsubscribe</div>
+    </div>
+    <figcaption>Travel &amp; tourism · Resort package</figcaption>
+  </figure>
+
+  <figure class="mail" data-reveal data-reveal-delay=".08s">
+    <div class="inbox">
+      <span class="av" style="background:#1E3A8A">G</span>
+      <span class="hd"><b>Greenfield British School</b><span class="subj">Open day this Saturday: come and meet us</span><span class="pre">Tour the campus, meet the teachers and ask about 2027 admissions…</span></span>
+      <time>Mon</time>
+    </div>
+    <div class="body ed">
+      <div class="ed-top"><span class="ed-crest">G</span><span class="ed-name">Greenfield<small>British School · Dubai</small></span></div>
+      <div class="ed-hero">
+        <img src="/images/industries/education.webp" alt="" width="1000" height="750" loading="lazy" decoding="async" />
+        <span class="ed-badge">Open day</span>
+      </div>
+      <div class="ed-copy">
+        <h3>See where your child will learn and grow</h3>
+        <p>Walk the campus, sit in on a lesson and meet the teachers. Admissions for September 2027 are now open, from FS1 to Year 13.</p>
+        <div class="ed-date"><b>SAT<span>22</span></b><span><b>9am to 1pm</b>Al Barsha campus</span></div>
+        <div class="ed-offer">Early bird: <b>no registration fee</b> when you apply by 31 January</div>
+        <span class="ed-cta">Book my place</span>
+      </div>
+      <div class="ed-foot">KHDA rated Very Good · Unsubscribe</div>
+    </div>
+    <figcaption>Education · Open day</figcaption>
+  </figure>
+
+  <figure class="mail" data-reveal data-reveal-delay=".16s">
+    <div class="inbox">
+      <span class="av" style="background:#111111">L</span>
+      <span class="hd"><b>LUMA</b><span class="subj">The Eid edit: any 3 pieces for AED 399</span><span class="pre">Build your bundle in store or online, this week only…</span></span>
+      <time>Thu</time>
+    </div>
+    <div class="body rt">
+      <div class="rt-top"><span class="rt-logo">LUMA</span><span class="rt-nav">Women · Men · Kids</span></div>
+      <div class="rt-hero">
+        <img src="/images/industries/retail.webp" alt="" width="1000" height="750" loading="lazy" decoding="async" />
+        <div class="rt-over"><span>The Eid edit</span><b>3 for 399</b></div>
+      </div>
+      <div class="rt-copy">
+        <p>Pick any three pieces from the new collection and pay one bundle price.</p>
+        <ol class="rt-steps">
+          <li><b>1</b>Choose 3 pieces</li>
+          <li><b>2</b>Mix any sizes</li>
+          <li><b>3</b>Pay AED 399</li>
+        </ol>
+        <div class="rt-btns"><span class="rt-cta">Shop the bundle</span><span class="rt-store">Find a store</span></div>
+        <p class="rt-fine">Worth up to AED 750. In store and online, until Sunday. Code EID3 online.</p>
+      </div>
+    </div>
+    <figcaption>Retail · Bundle package</figcaption>
   </figure>
 </div>
 
@@ -155,6 +231,66 @@
   .hc-info b { color: #0B3B37; margin-right: 4px; }
   .hc-foot { padding: 4px 22px 18px; font-size: 11px; color: #7E9592; text-align: center; }
 
-  @media (max-width: 1000px) { .mails { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mail:nth-child(2) { transform: none; } }
+  /* Travel: airy resort, sand and turquoise */
+  .rs { background: #FBF8F2; }
+  .rs-top { padding: 16px 20px; text-align: center; background: #FBF8F2; }
+  .rs-logo { display: grid; font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-style: italic; color: #0E5E66; line-height: 1.1; }
+  .rs-logo small { font-family: Arial, sans-serif; font-style: normal; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #A08560; margin-top: 4px; }
+  .rs-copy { padding: 22px 22px 24px; text-align: center; }
+  .rs-eye { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: #0E7C86; }
+  .rs h3 { margin: 8px 0 10px; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 24px; line-height: 1.2; color: #12343A; letter-spacing: 0; }
+  .rs p { font-size: 13.5px; line-height: 1.6; color: #5E6B6C; }
+  .rs-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0; padding: 12px 0; border-top: 1px solid #E9E0CF; border-bottom: 1px solid #E9E0CF; }
+  .rs-list li { font-size: 11px; color: #7E8A8B; }
+  .rs-list li + li { border-left: 1px solid #E9E0CF; }
+  .rs-list b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 15px; color: #12343A; }
+  .rs-price { display: flex; justify-content: center; align-items: baseline; gap: 8px; font-size: 12px; color: #7E8A8B; }
+  .rs-price b { font-family: Georgia, serif; font-weight: 400; font-size: 26px; color: #0E5E66; }
+  .rs-cta { display: inline-block; margin-top: 14px; padding: 13px 28px; border-radius: 999px; background: #0E7C86; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .rs-foot { padding: 14px 20px; background: #F1EADC; font-size: 11px; color: #8F8573; text-align: center; }
+
+  /* Education: friendly, navy and yellow */
+  .ed { background: #fff; }
+  .ed-top { display: flex; align-items: center; gap: 10px; padding: 16px 20px; background: #1E3A8A; color: #fff; }
+  .ed-crest { width: 32px; height: 36px; display: grid; place-items: center; border-radius: 6px 6px 16px 16px; background: #FACC15; color: #1E3A8A; font-family: Georgia, serif; font-weight: 700; font-size: 18px; }
+  .ed-name { display: grid; font-weight: 700; font-size: 15px; line-height: 1.1; }
+  .ed-name small { font-weight: 400; font-size: 11px; color: rgba(255, 255, 255, .75); }
+  .ed-hero { position: relative; }
+  .ed-badge { position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: #FACC15; color: #1E3A8A; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .ed-copy { padding: 20px 22px 22px; }
+  .ed h3 { font-family: Arial, Helvetica, sans-serif; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; color: #1E3A8A; }
+  .ed p { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: #4B5563; }
+  .ed-date { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: #EFF3FF; }
+  .ed-date > b { display: grid; justify-items: center; padding: 6px 10px; border-radius: 8px; background: #1E3A8A; color: #FACC15; font-size: 11px; letter-spacing: .1em; }
+  .ed-date > b span { font-size: 20px; color: #fff; letter-spacing: 0; line-height: 1; }
+  .ed-date > span { display: grid; font-size: 12.5px; color: #4B5563; }
+  .ed-date > span b { font-size: 14px; color: #1E3A8A; }
+  .ed-offer { margin-top: 12px; padding: 10px 14px; border-left: 3px solid #FACC15; background: #FFFBEB; font-size: 12.5px; color: #4B5563; }
+  .ed-offer b { color: #1E3A8A; }
+  .ed-cta { display: block; margin-top: 16px; padding: 13px; border-radius: 10px; background: #FACC15; color: #1E3A8A; text-align: center; font-weight: 700; font-size: 14px; }
+  .ed-foot { padding: 12px 22px 16px; font-size: 11px; color: #8A93A3; text-align: center; border-top: 1px solid #EEF0F4; }
+
+  /* Retail: bold fashion, black and blush */
+  .rt { background: #fff; }
+  .rt-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #EEE; }
+  .rt-logo { font-family: Georgia, 'Times New Roman', serif; font-size: 22px; letter-spacing: .38em; color: #111; }
+  .rt-nav { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #777; }
+  .rt-hero { position: relative; }
+  .rt-hero img { object-position: 50% 35%; }
+  .rt-over { position: absolute; right: 16px; bottom: 16px; padding: 12px 16px; background: #F7D9D3; color: #111; text-align: right; display: grid; }
+  .rt-over span { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; }
+  .rt-over b { font-family: Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1; }
+  .rt-copy { padding: 20px 22px 22px; text-align: center; }
+  .rt-copy > p:first-child { font-size: 13.5px; line-height: 1.6; color: #555; }
+  .rt-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+  .rt-steps li { display: grid; justify-items: center; gap: 6px; font-size: 11.5px; color: #333; }
+  .rt-steps b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #111; color: #fff; font-size: 12px; }
+  .rt-btns { display: flex; gap: 8px; }
+  .rt-cta { flex: 1; padding: 13px 10px; background: #111; color: #fff; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .rt-store { flex: 1; padding: 12px 10px; border: 1px solid #111; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .rt-fine { margin-top: 14px; font-size: 10.5px; line-height: 1.5; color: #999; }
+
+  .mail:nth-child(5) { transform: translateY(32px); }
+  @media (max-width: 1000px) { .mails { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mail:nth-child(2), .mail:nth-child(5) { transform: none; } }
   @media (max-width: 640px) { .mails { grid-template-columns: 1fr; } }
 </style>

@@ -4,7 +4,7 @@ export const site = {
   name: 'Y5Media',
   tagline: 'WiFi advertising and lead generation in the UAE',
   description:
-    'Y5Media delivers buyer leads for every industry, from property to luxury cars, through Y5Leads, and helps brands reach people across the UAE with Y5Ads in malls, cafés, homes and staff accommodation.',
+    'Y5Media delivers buyer leads for every industry, from property and travel to luxury cars, through Y5Leads, and helps brands reach people across the UAE with Y5Ads in malls, cafés, homes and staff accommodation.',
 
   analytics: {
     ga4Id: (import.meta.env.PUBLIC_GA4_ID as string | undefined) ?? '',

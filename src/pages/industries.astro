@@ -22,14 +22,14 @@ const industries: {
     decide: 'Buyers compare projects for weeks and speak to several agents. The one who calls first, with the right project, usually wins the viewing.',
     ex: ['Palm Residences · AED 2M–3M', 'Now launching: Palm Residences', 'Homes · Malls · Cafés'],
     uses: [['Matched to project and budget', 'Call or WhatsApp in one tap'], ['Launch emails to buyers', 'Payment-plan offers'], ['Launch video on the WiFi login', 'One tap to your project page']] },
+  { name: 'Travel & Tourism', img: '/images/industries/travel.webp', title: 'Travellers ready to book their next holiday.', fit: [2, 3, 2],
+    decide: 'Holidays are planned around seasons, school breaks and long weekends, and booked on the best offer. The package that reaches people while they plan gets the booking.',
+    ex: ['Family holiday · 4 travellers · AED 15K–20K', '3 nights for the price of 2', 'Malls · Cafés · Homes'],
+    uses: [['Holiday package enquiries', 'Call or WhatsApp in one tap'], ['Hotel and resort special packages', 'Seasonal and long-weekend offers'], ['Holiday offers on mall and café WiFi', 'One tap to booking']] },
   { name: 'Luxury Cars', img: '/images/industries/luxury-cars.webp', title: 'Drivers ready to book a test drive.', fit: [3, 1, 2],
     decide: 'Car buyers shortlist online, then visit one or two showrooms. Be on the shortlist, and call before the other dealer does.',
     ex: ['New SUV range · AED 180K–250K', 'Book a test drive this weekend', 'Malls · Cafés · Homes'],
     uses: [['Test-drive requests', 'Book the drive the same day'], ['New model launches', 'Year-end offers'], ['Full-screen video for a new model', 'In malls with showrooms']] },
-  { name: 'Hospitality & Travel', img: '/images/industries/hospitality.webp', title: 'Guests planning their next stay.', fit: [1, 3, 2],
-    decide: 'Stays and holidays are booked by season and often on impulse. The offer that lands while people plan their weekend gets the booking.',
-    ex: ['Corporate stay · 20 guests', 'Your weekend escape', 'Cafés · Malls · Homes'],
-    uses: [['Group and corporate bookings', 'Event enquiries'], ['Staycation packages', 'Long-weekend offers'], ['Offers on café and mall WiFi', 'One tap to booking']] },
   { name: 'Retail & E-commerce', img: '/images/industries/retail.webp', pos: '50% 35%', title: 'Shoppers, while they’re out shopping.', fit: [1, 2, 3],
     decide: 'Footfall comes from people nearby with time to browse. Reach them in the mall they are already in, the moment they connect.',
     ex: ['Sofa set · AED 15K–25K', 'The weekend sale starts Friday', 'Malls · Cafés · Staff housing'],
@@ -66,7 +66,7 @@ const countries = [
   { name: 'Rest of the world', pct: 1, color: '#DCE4DE', ink: '#0B1A10' },
 ];
 
-const campaignAlso = ['finance & insurance', 'hospitality & travel', 'retail', 'technology', 'construction', 'professional services'];
+const campaignAlso = ['finance & insurance', 'retail', 'technology', 'construction', 'professional services'];
 
 const adsBars = [42, 55, 48, 61, 58, 66, 72, 64, 70, 78, 74, 83, 88, 95];
 const adsIndustries = [
@@ -81,6 +81,7 @@ const adsIndustries = [
 // Keep in step with the open and click rates on the Y5Campaigns page (agreed 30 Oct 2026).
 const rates = [
   { name: 'Real estate', open: [25, 30], click: 5.0 },
+  { name: 'Travel & tourism', open: [24, 29], click: 4.6 },
   { name: 'Automotive', open: [22, 27], click: 4.2 },
   { name: 'Healthcare', open: [21, 26], click: 3.8 },
   { name: 'Education', open: [20, 25], click: 3.5 },

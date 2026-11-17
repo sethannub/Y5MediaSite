@@ -16,6 +16,10 @@ const industries = [
   { name: 'Healthcare', img: '/images/industries/healthcare.webp', text: 'Patients and families choosing clinics, check-ups and treatments.', open: [21, 26], click: 3.8 },
   { name: 'Education', img: '/images/industries/education.webp', text: 'Parents and students comparing schools, courses and universities.', open: [20, 25], click: 3.5 },
 ];
+// The open-rate table also shows Travel & Tourism, second after real estate
+// (rates agreed 17 Nov 2026). It has no card above, to keep that grid at four.
+const travel = { name: 'Travel & tourism', img: '/images/industries/travel.webp', open: [24, 29], click: 4.6 };
+const rateRows = [industries[0], travel, ...industries.slice(1)];
 const SCALE = 35;
 
 const steps = [
@@ -91,7 +95,7 @@ const faqs = [
           </article>
         ))}
       </div>
-      <p class="more" data-reveal>Also available: finance and insurance, hospitality and travel, retail, technology, construction and professional services.</p>
+      <p class="more" data-reveal>Also available: travel and tourism, finance and insurance, retail, technology, construction and professional services.</p>
     </div>
   </section>
 
@@ -110,7 +114,7 @@ const faqs = [
           <span role="columnheader">Open rate</span>
           <span role="columnheader">Click rate</span>
         </div>
-        {industries.map((ind, i) => (
+        {rateRows.map((ind, i) => (
           <div class="rate-row" role="row" data-reveal data-reveal-delay={`${i * 0.06}s`}>
             <span class="rate-name" role="cell"><img src={ind.img} alt="" width="1000" height="750" loading="lazy" decoding="async" />{ind.name}</span>
             <span class="rate-open" role="cell">
@@ -153,7 +157,7 @@ const faqs = [
           <div class="kicker" data-reveal>Emails we build</div>
           <h2 data-reveal>Clean, on-brand <span class="accent-violet">and made to be clicked.</span></h2>
         </div>
-        <p class="lede" data-reveal>Every brand gets its own design, built from your photos, colours and offer. Here are three we might send for a property launch, a car showroom and a clinic.</p>
+        <p class="lede" data-reveal>Every brand gets its own design, built from your photos, colours and offer. Here are six we might send for a property launch, a car showroom, a clinic, a resort, a school and a store.</p>
       </div>
       <CampaignEmails />
       <p class="fine" data-reveal>Example designs for illustration. The brands are made up.</p>

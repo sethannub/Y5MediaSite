@@ -55,8 +55,8 @@ export const venues = [
 
 export const industries = [
   { name: 'Real Estate', img: '/images/industries/real-estate.webp', both: true },
+  { name: 'Travel & Tourism', img: '/images/industries/travel.webp', both: true },
   { name: 'Luxury Cars', img: '/images/industries/luxury-cars.webp', both: true },
-  { name: 'Hospitality & Travel', img: '/images/industries/hospitality.webp', both: true },
   { name: 'Retail & E-commerce', img: '/images/industries/retail.webp', both: true },
   { name: 'Banking & Finance', img: '/images/industries/finance.webp', both: true },
   { name: 'Healthcare', img: '/images/industries/healthcare.webp', both: true },
@@ -102,6 +102,23 @@ export const industryPages = [
     ],
     venues: ['Residential homes', 'Shopping malls', 'Coffee shops'],
     example: { project: 'Palm Residences', meta: '2-bed apartment · Budget AED 2M–3M' },
+  },
+  {
+    id: 'travel',
+    name: 'Travel & Tourism',
+    img: '/images/industries/travel.webp',
+    alt: 'Aerial view of an island resort with overwater villas',
+    title: 'Travellers ready to',
+    accent: 'book their next holiday.',
+    lede: 'Holidays are planned around seasons, school breaks and long weekends, and booked on the best offer. We put your holiday packages and hotel and resort specials in front of people while they plan.',
+    benefits: [
+      'Enquiries for your holiday packages',
+      'Hotel and resort special packages sent to the right inboxes',
+      'Seasonal and long-weekend offers on WiFi where people live and shop',
+      'Call or WhatsApp in one tap while they are still deciding',
+    ],
+    venues: ['Residential homes', 'Shopping malls', 'Coffee shops'],
+    example: { project: 'Family holiday package', meta: '4 travellers · Budget AED 15K–20K' },
   },
   {
     id: 'automotive',
