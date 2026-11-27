@@ -3,6 +3,8 @@ title: "Interactive WiFi Advertising & Targeting"
 description: "Sharing free Wi-Fi but not sure how to monetize it? Show guests discounts, special offers, or upcoming events. Customer who are already with you will not miss a free offer, and you will increase sales and increase your average check."
 date: 2021-08-25
 category: wifi
+image: /images/blog/interactive-wifi-advertising-targeting.webp
+imageAlt: "People on their phones with WiFi ads from brands popping up around a target"
 ---
 
 ## Why Wi-Fi Interactive ADS?

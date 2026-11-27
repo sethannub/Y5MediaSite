@@ -3,6 +3,8 @@ title: "WiFi Advertising Showing Discounts, Special Offers or upcoming Events"
 description: "Sharing free Wi-Fi but not sure how to monetize it? Show guests discounts, special offers, or upcoming events. Customer who are already with you will not miss a free offer, and you will increase sales and increase your average check."
 date: 2021-07-18
 category: wifi
+image: /images/blog/wifi-advertising-showing-discounts-special-offers-or-upcoming-events.webp
+imageAlt: "A phone surrounded by discount and special offer ads"
 ---
 
 Sharing free Wi-Fi but not sure how to monetize it? Show guests discounts, special offers, or upcoming events. Customer who are already with you will not miss a free offer, and you will increase sales and increase your average check.

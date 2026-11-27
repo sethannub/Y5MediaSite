@@ -3,6 +3,8 @@ title: "Internet advertising VS Wi-Fi advertising"
 description: "Unlike advertising on the Internet, Wi-Fi advertising is a more loyal way of communicating with a client, which, first of all, receives 100% of the customer's attention. Wi-Fi ads are ads that are displayed when connected to a free Wi-Fi network. After interacting with the advertising offer, the user gains access to the Internet."
 date: 2021-09-01
 category: wifi
+image: /images/blog/internet-advertising-vs-wi-fi-advertising.webp
+imageAlt: "People on their phones with WiFi ads from brands popping up around a target"
 ---
 
 **Online advertising** is a relatively young marketing tool that became popular in the early nineties of the last century. There are such types of promotion of advertising campaigns on the Internet:

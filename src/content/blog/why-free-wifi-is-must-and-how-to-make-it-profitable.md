@@ -3,6 +3,8 @@ title: "Why Free WiFi is must and how to make it profitable?"
 description: "Free Wi-Fi is no longer an advantage, but a must-have for any establishment. We go to a coffee shop for our favorite drink, and at the same time do not forget to grab a laptop: finish a work task, schedule planned projects, or just watch an episode of our favorite TV series. No internet access? There is a reason to think about changing the selected location."
 date: 2017-10-01
 category: wifi
+image: /images/blog/why-free-wifi-is-must-and-how-to-make-it-profitable.webp
+imageAlt: "A hand holding a free WiFi symbol and a dollar sign"
 ---
 
 Free Wi-Fi is no longer an advantage, but a must-have for any establishment. We go to a coffee shop for our favorite drink, and at the same time do not forget to grab a laptop: finish a work task, schedule planned projects, or just watch an episode of our favorite TV series. No internet access? There is a reason to think about changing the selected location.

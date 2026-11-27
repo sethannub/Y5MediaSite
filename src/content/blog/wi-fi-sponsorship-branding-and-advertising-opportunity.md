@@ -2,6 +2,8 @@
 title: "Wi-Fi Sponsorship: Branding and Advertising Opportunity"
 date: 2023-01-23
 category: wifi
+image: /images/blog/wi-fi-sponsorship-branding-and-advertising-opportunity.webp
+imageAlt: "Illustration of people using free WiFi on phones and laptops"
 ---
 
 Wi-Fi sponsorship is a marketing strategy in which a business partners with an organization or venue to provide Wi-Fi access to customers in exchange for branding and advertising opportunities. Here are a few ways that a business can use Wi-Fi sponsorship:

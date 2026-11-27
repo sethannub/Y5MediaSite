@@ -3,6 +3,8 @@ title: "WiFi Marketing For Restaurant & Cafes"
 description: "Wi-Fi marketing is designed primarily for the business audience and the younger generation. Representatives of the latter spend up to 60% of their time alone with phones and tablets, not noticing advertising billboards and commercials on TV, so advertising on gadget screens is an obvious and correct solution. Pluses - mass coverage and low price for each contact with the consumer with high conversion."
 date: 2022-02-03
 category: wifi
+image: /images/blog/wifi-marketing-for-restaurant-cafes.webp
+imageAlt: "A customer on a laptop in a café with a free WiFi sign on the table"
 ---
 
 The fact that the vast majority of visitors to restaurants and cafes during their stay in an institution use not only mobile Internet, but also a local free Wi-Fi service, could not go unnoticed by marketers. Read our article about a new way to attract new guests and increase loyalty to the establishment. Where we will combine foreign experience and our realities on the topic of Wi-Fi marketing for a restaurant.

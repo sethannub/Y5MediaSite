@@ -3,6 +3,8 @@ title: "Internet & Wi-Fi advertising is a way to influence consumer behavior"
 description: "Internet and Wi-Fi advertising as a type of advertising and its effect on the consumer are investigated. Also studied the leading place of social networks in the dissemination of advertising, which have gained particular relevance during the pandemic, and considered the cognitive, emotional (effective), behavioral features of the socio-psychological impact of advertising on the consumer."
 date: 2022-08-15
 category: wifi
+image: /images/blog/internet-wi-fi-advertising-is-a-way-to-influence-consumer-behavior.webp
+imageAlt: "Two people at a laptop with sale and offer badges floating above it"
 ---
 
 Internet and Wi-Fi advertising as a type of advertising and its effect on the consumer are investigated. Also studied the leading place of social networks in the dissemination of advertising, which have gained particular relevance during the pandemic, and considered the cognitive, emotional (effective), behavioral features of the socio-psychological impact of advertising on the consumer.

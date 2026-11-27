@@ -2,6 +2,8 @@
 title: "Wi-Fi Advertising: The Future of Digital Marketing"
 date: 2023-01-23
 category: wifi
+image: /images/blog/wi-fi-advertising-the-future-of-digital-marketing.webp
+imageAlt: "Two people at a laptop with sale and offer badges floating above it"
 ---
 
 Wi-Fi advertising is a relatively new form of digital marketing that utilizes Wi-Fi networks to deliver targeted ads to users who are connected to the network. This form of advertising is becoming increasingly popular as more and more people rely on Wi-Fi networks to access the internet.

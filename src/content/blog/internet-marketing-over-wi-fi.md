@@ -3,6 +3,8 @@ title: "Internet Marketing over Wi-Fi"
 description: "When connected to Wi-Fi in an institution, users are taken to the authorization page and after viewing ads they can access the Internet. With the help of templates, you can make beautiful authorization pages in the corporate style of the institution. Uploading a logo, background image, changing button colors and text in your personal account is very quick and easy. Follow the instructions for customizing the appearance of authorization pages."
 date: 2022-02-02
 category: wifi
+image: /images/blog/internet-marketing-over-wi-fi.webp
+imageAlt: "A phone showing a sponsored ad on a free WiFi login page"
 ---
 
 When connected to Wi-Fi in an institution, users are taken to the authorization page and after viewing ads they can access the Internet. With the help of templates, you can make beautiful authorization pages in the corporate style of the institution. Uploading a logo, background image, changing button colors and text in your personal account is very quick and easy. Follow the instructions for customizing the appearance of authorization pages.
