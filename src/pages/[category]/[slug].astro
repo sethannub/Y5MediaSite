@@ -1,0 +1,95 @@
+---
+// One page per blog article, at its original WordPress address (/wifi/<slug>).
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { excerpt, isoDate, longDate, plainText, postUrl } from '../../config/blog';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return posts.map((post) => ({
+    params: { category: post.data.category, slug: post.id },
+    props: { post, related: posts.filter((p) => p.id !== post.id).slice(0, 3) },
+  }));
+}
+
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const url = `https://y5media.net${postUrl(post)}`;
+const description = excerpt(d.description ?? post.body); // meta descriptions over ~155 characters get cut off by Google
+const og = `/images/og/blog-${post.id}.jpg`;
+const org = { '@id': 'https://y5media.net/#organization' };
+---
+<BaseLayout
+  title={d.title}
+  description={description}
+  image={og}
+  type="article"
+  schema={[
+    {
+      '@type': 'BlogPosting',
+      headline: d.title,
+      description,
+      url,
+      mainEntityOfPage: url,
+      image: `https://y5media.net${og}`,
+      datePublished: isoDate(d.date),
+      dateModified: isoDate(d.updated ?? d.date),
+      wordCount: plainText(post.body).split(' ').length,
+      author: org,
+      publisher: org,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://y5media.net/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://y5media.net/blog' },
+        { '@type': 'ListItem', position: 3, name: d.title, item: url },
+      ],
+    },
+  ]}
+>
+  <meta slot="head" property="article:published_time" content={isoDate(d.date)} />
+  <PageHero kicker={`Blog · ${longDate(d.date)}`} title={d.title} text={description} />
+  <article class="section">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a></nav>
+      {d.image && <img class="cover" src={d.image} alt={d.imageAlt ?? ''} width="1600" height="900" decoding="async" />}
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="section more-posts">
+      <div class="container">
+        <h2>More from the blog</h2>
+        <ul>{related.map((p) => <li><a href={postUrl(p)}>{p.data.title}</a></li>)}</ul>
+        <a class="all" href="/blog">All articles</a>
+      </div>
+    </section>
+  )}
+  <CtaBand title="Put your brand on the WiFi login screen." text="Tell us who you want to reach. We’ll come back with venues, formats and a price." />
+</BaseLayout>
+
+<style>
+  .crumbs { font-size: var(--text-sm); color: var(--gray-500); margin-bottom: 24px; }
+  .crumbs a { color: var(--green-ink); }
+  .cover { display: block; width: 100%; max-width: 920px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; margin-bottom: 40px; }
+  .prose { max-width: 72ch; color: var(--gray-600); line-height: 1.75; font-size: var(--text-base); }
+  .prose :global(h2) { font-size: var(--text-h3); line-height: 1.2; color: var(--ink); margin: 2.4rem 0 .8rem; }
+  .prose :global(h3) { font-size: var(--text-lg); color: var(--ink); margin: 1.8rem 0 .5rem; }
+  .prose :global(p) { margin: 0 0 1.1rem; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1rem; padding-left: 1.3rem; }
+  .prose :global(li) { margin-bottom: .45rem; }
+  .prose :global(a) { color: var(--green-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(strong) { color: var(--ink); }
+  .prose :global(img) { display: block; max-width: 100%; height: auto; border-radius: 14px; margin: 1.6rem 0; }
+  .prose :global(blockquote) { margin: 1.6rem 0; padding-left: 1.2rem; border-left: 4px solid var(--green); color: var(--ink); }
+  .more-posts { background: var(--paper); }
+  .more-posts h2 { font-size: var(--text-h3); margin: 0 0 18px; }
+  .more-posts ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 12px; }
+  .more-posts li a { font-weight: 600; color: var(--ink); }
+  .more-posts li a:hover { color: var(--green-ink); }
+  .all { font-weight: 600; color: var(--green-ink); }
+</style>

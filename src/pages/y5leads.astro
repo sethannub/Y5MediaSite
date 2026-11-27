@@ -35,7 +35,7 @@ const scale = leadPricing.packs[leadPricing.packs.length - 1];
 const scalePerLead = leadPricing.perLead * (1 - scale.discount / 100);
 const scaleLeads = Math.floor(scale.credits / leadPricing.perLead);
 ---
-<BaseLayout title={products.leads.name} description="Buyer leads for every industry, from property and travel to luxury cars, matched to your projects and delivered straight to your portal, from AED 150 a lead. Report a bad lead for a refund.">
+<BaseLayout fullTitle="Y5Leads: Buyer Leads for Real Estate, Cars & More in the UAE" schema={[{ '@type': 'Service', name: 'Y5Leads', serviceType: 'Lead generation', description: 'Verified buyer leads for every industry in the UAE, delivered to your Y5Leads portal.', url: 'https://y5media.net/y5leads', areaServed: { '@type': 'Country', name: 'United Arab Emirates' } }, { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]} description="Buyer leads for every industry, from property and travel to luxury cars, matched to your projects and delivered straight to your portal, from AED 150 a lead. Report a bad lead for a refund.">
   <PageHero
     kicker={`${products.leads.name} · Every industry`}
     title="Verified leads,"

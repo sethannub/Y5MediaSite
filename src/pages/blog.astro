@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { excerpt, isoDate, longDate, postUrl } from '../config/blog';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout
+  title="WiFi Advertising & Marketing Blog"
+  description="Guides and ideas on WiFi advertising, WiFi marketing for cafés and restaurants, and reaching customers in the UAE, from the Y5Media team."
+  schema={[{
+    '@type': 'Blog',
+    name: 'Y5Media blog',
+    url: 'https://y5media.net/blog',
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `https://y5media.net${postUrl(p)}`, datePublished: isoDate(p.data.date) })),
+  }]}
+>
+  <PageHero kicker="Blog" title="WiFi advertising" accent="and marketing ideas." text="How brands use WiFi to reach people, and how venues turn free WiFi into revenue." />
+  <section class="section">
+    <div class="container">
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <a class="post" href={postUrl(p)}>
+              {p.data.image
+                ? <img class="thumb" src={p.data.image} alt={p.data.imageAlt ?? ''} width="800" height="450" loading="lazy" decoding="async" />
+                : <span class="thumb ph" aria-hidden="true"><img src="/images/brand/logomark.svg" alt="" width="96" height="44" /></span>}
+              <time class="meta" datetime={isoDate(p.data.date)}>{longDate(p.data.date)}</time>
+              <h2>{p.data.title}</h2>
+              <p>{excerpt(p.data.description ?? p.body)}</p>
+              <span class="more">Read article <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand title="Put your brand on the WiFi login screen." text="Tell us who you want to reach. We’ll come back with venues, formats and a price." />
+</BaseLayout>
+
+<style>
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+  .post { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--gray-200); border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  .post:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(11, 38, 27, .12); }
+  .post:active { transform: scale(.98); }
+  .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .ph { display: grid; place-items: center; background: var(--forest); }
+  .ph img { width: 96px; height: auto; opacity: .8; }
+  .meta { margin: 20px 22px 0; font-size: var(--text-sm); color: var(--gray-500); }
+  h2 { margin: 8px 22px 0; font-size: 21px; line-height: 1.25; }
+  p { margin: 10px 22px 0; color: var(--gray-600); line-height: 1.6; font-size: 15px; }
+  .more { margin: auto 22px 22px; padding-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--green-ink); }
+  .more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+  @media (prefers-reduced-motion: reduce) { .post, .post:hover, .post:active { transition: none; transform: none; } }
+</style>

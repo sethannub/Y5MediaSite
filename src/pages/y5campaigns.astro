@@ -56,7 +56,7 @@ const faqs = [
   { q: 'Where do I see the results?', a: 'In your Y5Media dashboard. Each campaign shows how many emails were delivered, opened and clicked, live while it sends and in full when it’s done.' },
 ];
 ---
-<BaseLayout title={products.campaigns.name} description="Email campaigns, built and sent for you. Send us your content, pick the industry you want to reach, approve the proof, and see who opened and clicked. From AED 0.1652 per email.">
+<BaseLayout fullTitle="Y5Campaigns: Email Marketing Campaigns in Dubai & the UAE" schema={[{ '@type': 'Service', name: 'Y5Campaigns', serviceType: 'Email marketing', description: 'Email campaigns designed, sent and reported for you, to the industry you choose across the UAE.', url: 'https://y5media.net/y5campaigns', areaServed: { '@type': 'Country', name: 'United Arab Emirates' } }, { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]} description="Email campaigns, built and sent for you. Send us your content, pick the industry you want to reach, approve the proof, and see who opened and clicked. From AED 0.1652 per email.">
   <PageHero
     kicker={`${products.campaigns.name} · Email marketing, done for you`}
     title="Email campaigns,"

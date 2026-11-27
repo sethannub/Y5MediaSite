@@ -4,7 +4,7 @@
 const ads = [
   { kind: 'img', src: '/images/people/ad-coffee.webp', small: 'Today only', big: 'Any coffee, AED 12', cta: 'Get the offer' },
   { kind: 'img', src: '/images/ads/ad-sale.webp', small: 'Weekend sale', big: 'Up to 40% off', cta: 'Shop now' },
-  { kind: 'img', src: '/images/hero/y5leads-hd.webp', small: 'New launch', big: 'Creek Vista from AED 1.2M', cta: 'Book a viewing' },
+  { kind: 'img', src: '/images/hero/y5leads-hd-640.webp', small: 'New launch', big: 'Creek Vista from AED 1.2M', cta: 'Book a viewing' },
   { kind: 'img', src: '/images/ads/ad-money.webp', small: 'Send money home', big: 'Zero fees today', cta: 'Learn more' },
 ];
 const slides = (offset: number) => ads.map((a, i) => ({ ...a, delay: (i * 3 + offset) % 12 }));

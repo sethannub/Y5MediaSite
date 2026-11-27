@@ -10,12 +10,59 @@ import { site } from '../config/site';
 
 interface Props {
   title?: string;
+  /** Used as the whole <title> as is, for pages whose title already names Y5Media. */
+  fullTitle?: string;
   description?: string;
+  /** Share image under public/, 1200x630. Defaults to the page's own card in /images/og. */
+  image?: string;
+  type?: 'website' | 'article';
+  /** Extra schema.org objects for this page (Service, FAQPage, BlogPosting...). */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const { title, description = site.description, type = 'website', schema = [] } = Astro.props;
+const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`);
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
+
+// Every page gets its own share card from scripts/make_og_images.py; unknown pages use the default card.
+const ogCards = ['y5leads', 'y5campaigns', 'y5ads', 'about', 'industries', 'contact', 'blog'];
+const slug = canonical.pathname.replace(/^\/|\/$/g, '') || 'home';
+const ogImage = new URL(Astro.props.image ?? `/images/og/${slug === 'home' || ogCards.includes(slug) ? slug : 'default'}.jpg`, Astro.site);
+
+// What Google knows about the company, on every page.
+const orgId = `${Astro.site}#organization`;
+const graph = [
+  {
+    '@type': 'ProfessionalService',
+    '@id': orgId,
+    name: site.name,
+    url: String(Astro.site),
+    logo: new URL('/images/brand/y5media-logo.png', Astro.site).href,
+    image: new URL('/images/og/home.jpg', Astro.site).href,
+    description: site.description,
+    email: site.contact.email,
+    telephone: site.contact.phoneHref,
+    foundingDate: String(site.contact.founded),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: `${site.contact.address[0]}, ${site.contact.address[1]}`,
+      addressLocality: 'Dubai',
+      addressRegion: 'Dubai',
+      addressCountry: 'AE',
+    },
+    areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '17:00',
+    },
+    ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
+  },
+  { '@type': 'WebSite', '@id': `${Astro.site}#website`, url: String(Astro.site), name: site.name, publisher: { '@id': orgId } },
+  ...schema.map((s) => ({ provider: s['@type'] === 'Service' ? { '@id': orgId } : undefined, ...s })),
+];
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -31,12 +78,21 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Ast
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/GeneralSans-600.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#0B261B" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_AE" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={jsonLd} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');

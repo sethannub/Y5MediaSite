@@ -14,7 +14,7 @@ import AdsControl from '../components/y5ads/AdsControl.astro';
 import { site, products } from '../config/site';
 import { wifiSteps } from '../config/content';
 ---
-<BaseLayout title={products.wifi.name} description="Put your banner or video ad on the WiFi login screen in malls, cafés, homes and staff accommodation across the UAE, and see every impression and click.">
+<BaseLayout fullTitle="Y5Ads: WiFi Advertising in Malls & Cafés across the UAE" schema={[{ '@type': 'Service', name: 'Y5Ads', serviceType: 'WiFi advertising', description: 'Banner and video ads on WiFi login screens in malls, cafés, homes and staff accommodation across the UAE.', url: 'https://y5media.net/y5ads', areaServed: { '@type': 'Country', name: 'United Arab Emirates' } }]} description="Put your banner or video ad on the WiFi login screen in malls, cafés, homes and staff accommodation across the UAE, and see every impression and click.">
   <AdsHero />
   <AdsAttention />
   <AdsAdvantages />
