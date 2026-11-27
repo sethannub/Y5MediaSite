@@ -94,8 +94,9 @@ motion: no Three.js, no smooth-scroll library, no page transitions.
 
 ## Launch on y5media.net (16 Oct 2026)
 
-- The site replaces the WordPress site at y5media.net. The WordPress site moves to
-  old.y5media.net; `public/_redirects` sends its blog, archive, /demo and wp-* paths there.
+- The site replaces the WordPress site at y5media.net. Production is the cPanel server, not
+  Cloudflare Pages: `public/_redirects` is ignored there, and redirects live in the server's
+  overlay `.htaccess` (/home/ezelink/y5media-site-overlay).
 - Terms and Privacy carry the WordPress text word for word, in
   `src/config/legal.json`, rendered by `components/LegalPage.astro`. PayTabs and the WiFi
   login screens may link to them, so keep both. The old `/privacy-policy` path redirects, and the
@@ -105,6 +106,19 @@ motion: no Three.js, no smooth-scroll library, no page transitions.
   domain: it replaces the MX records and stops company email. The contact form must send
   some other way (see Open items).
 - Contact enquiries go to info@y5media.net.
+
+## Blog and SEO (27 Nov 2026)
+
+- The 10 WordPress articles were recovered word for word and live at their old addresses,
+  `/wifi/<slug>`, from `src/content/blog/*.md` (collection in `src/content.config.ts`, page
+  `src/pages/[category]/[slug].astro`, list at `/blog`). Cover photos came from the WordPress
+  backup on the server. Old archive paths (/blog/*, /category, /author, /2021/... ) 301 to /blog.
+- `BaseLayout` adds Organization (ProfessionalService) + WebSite JSON-LD on every page; pages pass
+  `schema` for Service, FAQPage, BlogPosting. `fullTitle` sets the whole <title>.
+- Share images: `python scripts/make_og_images.py` writes `public/images/og/*.jpg` (one per page
+  and per article) and the schema logo. Run it after adding an article or changing a page.
+- Big photos get smaller copies listed in `src/config/images.ts` (srcset).
+- The home H1 is visually hidden so the hero design stays as is.
 
 ## Open items
 
