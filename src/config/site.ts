@@ -69,6 +69,10 @@ export const products = {
   leads: {
     name: 'Y5Leads',
     href: '/y5leads',
+    apps: {
+      ios: 'https://apps.apple.com/ae/app/id6830639111',
+      android: 'https://play.google.com/store/apps/details?id=net.y5media.leads',
+    },
     tagline: 'Buyer leads for every industry, ready to call',
     summary:
       'Customers interested in what you sell are matched to your product or service and delivered straight to your Y5Leads dashboard, ready to call, and we can push them to your own CRM.',

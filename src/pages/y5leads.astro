@@ -7,6 +7,7 @@ import FeatureGrid from '../components/FeatureGrid.astro';
 import LeadPricing from '../components/LeadPricing.astro';
 import LeadSource from '../components/LeadSource.astro';
 import CtaBand from '../components/CtaBand.astro';
+import StoreBadges from '../components/StoreBadges.astro';
 import { site, products, leadPricing, aed } from '../config/site';
 import { leadSteps } from '../config/content';
 
@@ -88,6 +89,17 @@ const scaleLeads = Math.floor(scale.credits / leadPricing.perLead);
     </div>
   </section>
 
+  <section class="section app-band forest on-dark" id="app">
+    <div class="container app-grid" data-reveal>
+      <div>
+        <p class="kicker">Y5Leads on your phone</p>
+        <h2>Your leads, <span class="accent">in your pocket.</span></h2>
+        <p class="lede">Get a notification the moment a new lead arrives, then call or WhatsApp them in one tap. Free on iPhone and Android.</p>
+      </div>
+      <StoreBadges />
+    </div>
+  </section>
+
   <LeadPricing />
 
   <section class="section faq">
@@ -111,6 +123,10 @@ const scaleLeads = Math.floor(scale.credits / leadPricing.perLead);
 </BaseLayout>
 
 <style>
+  .app-band { background: var(--forest-glow), var(--forest); }
+  .app-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 32px; align-items: center; }
+  .app-grid h2 { margin: 10px 0 14px; }
+  @media (max-width: 820px) { .app-grid { grid-template-columns: 1fr; } }
   .price-card {
     display: grid; gap: 14px; padding: 30px 32px; border-radius: var(--radius-lg); max-width: 400px; margin-left: auto;
     background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);

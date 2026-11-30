@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import StoreBadges from './StoreBadges.astro';
 import { site, products } from '../config/site';
 const year = new Date().getFullYear();
 ---
@@ -9,6 +10,8 @@ const year = new Date().getFullYear();
       <div class="brand">
         <Logo />
         <p>{site.tagline}.</p>
+        <p class="app-label">Get the Y5Leads app</p>
+        <StoreBadges size="sm" />
       </div>
 
       <nav class="cols" aria-label="Footer">
@@ -54,6 +57,7 @@ const year = new Date().getFullYear();
   .inner { position: relative; z-index: 1; max-width: var(--max-width); margin: 0 auto; padding: 72px var(--gutter) 32px; }
   .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; }
   .brand p { color: var(--on-dark-muted); margin-top: 20px; max-width: 30ch; font-size: 15px; }
+  .brand .app-label { margin: 24px 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--white); }
   .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .cols h2 { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; line-height: 1.4; margin-bottom: 14px; }
   .cols a, .cols span { display: block; color: var(--on-dark-faint); font-size: var(--text-sm); padding: 5px 0; width: fit-content; }
