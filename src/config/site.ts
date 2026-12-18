@@ -31,12 +31,12 @@ export const site = {
   cta: { label: 'Talk to us', href: '/contact' },
 
   // Where every product's start button goes: all campaigns run through this platform.
-  platform: 'https://leads.y5media.net',
+  platform: 'https://portal.y5media.net',
 
-  signup: { label: 'Sign up', href: 'https://leads.y5media.net/register' },
+  signup: { label: 'Sign up', href: 'https://portal.y5media.net/register' },
 
   logins: [
-    { label: 'Y5Leads', note: 'Buyer leads', href: 'https://leads.y5media.net/login' },
+    { label: 'Y5Leads', note: 'Buyer leads', href: 'https://portal.y5media.net/login' },
     { label: 'Y5Ads', note: 'Campaign reports', href: 'https://wifiads.y5media.net' as string },
   ],
 
