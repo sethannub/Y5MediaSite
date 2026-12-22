@@ -196,6 +196,7 @@ const { id, kicker, title, accent, text, steps, tone = 'dark', flip = false, sta
   .count { font-size: 14px; font-weight: 600; color: var(--gray-500); font-variant-numeric: tabular-nums; }
   @media (max-width: 960px) {
     .grid { grid-template-columns: 1fr; }
+    .wide .grid { grid-template-columns: minmax(0, 1fr); }
     .flip .copy { order: 0; }
     .stage { min-height: 0; }
   }
