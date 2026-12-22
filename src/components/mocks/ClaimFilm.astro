@@ -4,9 +4,9 @@
 // Focus points and cursor targets are percentages of the 1920×1200 shots; the
 // cursor's place on screen is worked out after the zoom.
 const shots = [
-  { src: '/images/y5leads/lead-1-list.webp', alt: 'The Y5Leads leads list with new leads, their names and budgets', x: 45, y: 30, z: 1.3, cx: 39.5, cy: 28, click: false },
-  { src: '/images/y5leads/lead-2-details.webp', alt: 'A lead opened, showing the full name, email, phone, nationality, budget and notes', x: 35, y: 32, z: 1.6, cx: 15, cy: 27.8, click: true },
-  { src: '/images/y5leads/lead-3-actions.webp', alt: 'An opened lead with Copy number, Copy name and project, Call, WhatsApp and Email buttons', x: 30, y: 47, z: 1.75, cx: 39.6, cy: 48, click: true },
+  { src: '/images/y5leads/lead-1-list-v2.webp', alt: 'The Y5Leads leads list with new leads, their names and budgets', x: 45, y: 30, z: 1.3, cx: 39.5, cy: 28, click: false },
+  { src: '/images/y5leads/lead-2-details-v2.webp', alt: 'A lead opened, showing the full name, email, phone, nationality, budget and notes', x: 35, y: 32, z: 1.6, cx: 15, cy: 27.8, click: true },
+  { src: '/images/y5leads/lead-3-actions-v2.webp', alt: 'An opened lead with Copy number, Copy name and project, Call, WhatsApp and Email buttons', x: 30, y: 47, z: 1.75, cx: 39.6, cy: 48, click: true },
   { src: '/images/y5leads/lead-4-dashboard.webp', alt: 'The Y5Leads dashboard with credits, leads received and recent activity', x: 40, y: 30, z: 1.15, cx: 30, cy: 42, click: false },
 ].map((s) => ({ ...s, px: s.x + (s.cx - s.x) * s.z, py: s.y + (s.cy - s.y) * s.z }));
 ---
