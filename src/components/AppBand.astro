@@ -1,0 +1,79 @@
+---
+// Y5Leads: download the app. The QR code opens portal.y5media.net/app, which
+// shows each phone its own store first. The phone screen is drawn, with sample leads.
+import StoreBadges from './StoreBadges.astro';
+
+const leads = [
+  { ini: 'LH', name: 'Lina Haddad', budget: 'AED 2.5M – 3M', tint: '#D6F3DF' },
+  { ini: 'MB', name: 'Marco Bianchi', budget: 'AED 1.6M – 1.9M', tint: '#E0ECFB' },
+  { ini: 'PN', name: 'Priya Nair', budget: 'AED 1.2M – 1.5M', tint: '#FBEBD3' },
+];
+---
+<section class="app-band on-dark" id="app" aria-labelledby="app-title">
+  <div class="container grid">
+    <div class="copy" data-reveal>
+      <p class="kicker">Y5Leads on your phone</p>
+      <h2 id="app-title">Your leads, <span class="accent">in your pocket.</span></h2>
+      <p class="lede">Get a notification the moment a new lead arrives, then call or WhatsApp them in one tap. Free on iPhone and Android.</p>
+      <StoreBadges />
+    </div>
+    <div class="qr">
+      <img src="/images/y5leads/app-qr.svg" alt="QR code that opens the Y5Leads app download page" width="136" height="136" loading="lazy" />
+      <span>Scan to download</span>
+    </div>
+    <div class="phone" role="img" aria-label="The Y5Leads app showing new leads with Call and WhatsApp buttons">
+      <div class="screen" aria-hidden="true">
+        <b class="title">Leads</b>
+        {leads.map((l) => (
+          <div class="lead">
+            <div class="who"><i style={`background:${l.tint}`}>{l.ini}</i><span><b>{l.name}</b><small>{l.budget}</small></span></div>
+            <div class="acts"><span class="call">Call</span><span>WhatsApp</span></div>
+          </div>
+        ))}
+      </div>
+      <div class="note" aria-hidden="true">
+        <span class="icon"><img src="/images/brand/y5-logo.svg" alt="" width="22" height="11" /></span>
+        <span class="msg"><b>You have a new lead</b><small>Palm Residences</small></span>
+        <small class="when">now</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .app-band { background: var(--forest-glow), var(--forest); color: var(--white); overflow: hidden; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 clamp(32px, 5vw, 72px); align-items: center; }
+  .copy { padding-block: clamp(44px, 5vw, 64px); }
+  .copy h2 { font-size: clamp(32px, 3.4vw, 48px); }
+  .lede { margin: 16px 0 26px; max-width: 46ch; }
+  .qr { display: grid; justify-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--white); }
+  .qr img { border-radius: 16px; display: block; }
+
+  .phone { position: relative; width: 310px; height: 372px; align-self: end; margin-top: 40px; overflow: hidden; color: var(--ink); }
+  .screen {
+    position: absolute; inset: 0 14px auto; height: 560px; padding: 92px 14px 0; display: flex; flex-direction: column; gap: 10px;
+    border: 8px solid #06130D; border-radius: 38px;
+    background: linear-gradient(200deg, #B9F5C9 0%, #EAF6EF 38%, #E3F1F6 72%, #F6F1CF 100%);
+  }
+  .title { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter-spacing: -.03em; }
+  .lead { display: grid; gap: 10px; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .86); border: 1px solid #fff; }
+  .who { display: flex; align-items: center; gap: 10px; }
+  .who i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; font: 700 12px/1 var(--font-body); color: #166534; }
+  .who span, .msg { display: grid; gap: 2px; min-width: 0; line-height: 1.25; }
+  .who b, .msg b { font-size: 13.5px; font-weight: 700; }
+  .phone small { font-size: 12px; color: var(--gray-600); }
+  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 12.5px; font-weight: 700; line-height: 1; }
+  .acts span { padding: 11px 0; border-radius: 10px; background: var(--white); border: 1px solid var(--gray-200); }
+  .acts .call { background: #15803D; border-color: #15803D; color: var(--white); }
+  .note { position: absolute; inset: 26px 0 auto; display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 16px; background: var(--white); box-shadow: 0 16px 34px -12px rgba(0, 0, 0, .5); }
+  .icon { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex: none; background: linear-gradient(145deg, #164D33, #0B261B); }
+  .msg { flex: 1; }
+  .when { align-self: flex-start; }
+
+  @media (max-width: 1080px) { .grid { grid-template-columns: minmax(0, 1fr) auto; } .qr { display: none; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .copy { padding-bottom: 0; }
+    .phone { justify-self: center; height: 330px; margin-top: 32px; }
+  }
+</style>
