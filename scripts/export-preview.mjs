@@ -1,5 +1,5 @@
 // Copies the built site into the Y5Leads app for a temporary preview at
-// https://leads.y5media.net/preview. Assets go to public/y5media/, pages are
+// https://staging.y5media.net/preview. Assets go to public/y5media/, pages are
 // served by the app's /preview route, so every root link is rewritten:
 // asset paths gain /y5media, page links gain /preview.
 //

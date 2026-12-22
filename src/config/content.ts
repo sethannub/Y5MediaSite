@@ -167,7 +167,7 @@ export const industryPages = [
       'Enquiries for your treatments and packages',
       'Call back while patients are still deciding',
       'Check-up and seasonal offers in residential communities',
-      'Report a bad lead and get the credits back',
+      'Call, WhatsApp or copy each enquiry to your CRM',
     ],
     venues: ['Residential homes', 'Staff accommodation', 'Shopping malls'],
     example: { project: 'Dental implants', meta: 'Consultation wanted · Budget AED 5K–10K' },

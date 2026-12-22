@@ -17,14 +17,14 @@ const features = [
   { title: 'Leads open straight away', text: 'New leads open in your portal the moment they arrive, with name, number, project and budget.' },
   { title: 'Call or WhatsApp in one tap', text: 'Every lead has Call, WhatsApp and Email buttons, so your team can follow up straight away.' },
   { title: 'Copy into your own CRM', text: 'Copy a lead’s number, or their name and project, in one click and paste it wherever you work.' },
-  { title: 'Report a bad lead', text: 'Fake number, Agent or Reseller? Report it. Our team checks it and refunds your credits when it’s approved.' },
+  { title: 'Sent to your own CRM', text: 'We can send new leads straight to your own CRM, so your team keeps working where it already does.' },
   { title: 'New lead', text: 'Receive new leads by email and on WhatsApp as they arrive for your projects, and a bell in the app with your full history.' },
 ];
 
 const faqs = [
   { q: 'Where do the leads come from?', a: 'From Y5Media’s own 360° marketing platform, powered by an audience we’ve built over years across every industry in the UAE. No Google. No Meta. No third-party ads.' },
   { q: 'What is a credit?', a: `Credits are how you pay for leads. One credit is one dirham, and a lead costs ${perLeadText()} at the standard rate. Buy credits in a pack and the discount applies straight away.` },
-  { q: 'What happens if a lead is wrong?', a: 'Use the Report button on the lead and tell us what was wrong. Our team reviews every report, and approved reports get the credits back.' },
+  { q: 'What happens if a lead is wrong?', a: 'Contact our team with the lead’s details and we’ll look into it with you.' },
   { q: 'Which industries does Y5Leads cover?', a: 'Every industry. Whether you’re in real estate, travel, automotive, retail, healthcare or services, Y5Leads matches you with verified customers across the globe.' },
   { q: 'Can I pause a project?', a: 'Yes. Ask for a pause or a restart from the Projects page and our team will action it.' },
   { q: 'Can I try it first?', a: 'Yes. Create your account for free and try our Limited Trial. If you have any questions, contact us through the contact form and our team will get back to you.' },
@@ -36,7 +36,7 @@ const scale = leadPricing.packs[leadPricing.packs.length - 1];
 const scalePerLead = leadPricing.perLead * (1 - scale.discount / 100);
 const scaleLeads = Math.floor(scale.credits / leadPricing.perLead);
 ---
-<BaseLayout fullTitle="Y5Leads: Buyer Leads for Real Estate, Cars & More in the UAE" schema={[{ '@type': 'Service', name: 'Y5Leads', serviceType: 'Lead generation', description: 'Verified buyer leads for every industry in the UAE, delivered to your Y5Leads portal.', url: 'https://y5media.net/y5leads', areaServed: { '@type': 'Country', name: 'United Arab Emirates' } }, { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]} description="Buyer leads for every industry, from property and travel to luxury cars, matched to your projects and delivered straight to your portal, from AED 150 a lead. Report a bad lead for a refund.">
+<BaseLayout fullTitle="Y5Leads: Buyer Leads for Real Estate, Cars & More in the UAE" schema={[{ '@type': 'Service', name: 'Y5Leads', serviceType: 'Lead generation', description: 'Verified buyer leads for every industry in the UAE, delivered to your Y5Leads portal.', url: 'https://y5media.net/y5leads', areaServed: { '@type': 'Country', name: 'United Arab Emirates' } }, { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]} description="Buyer leads for every industry, from property and travel to luxury cars, matched to your projects and delivered straight to your portal, from AED 150 a lead.">
   <PageHero
     kicker={`${products.leads.name} · Every industry`}
     title="Verified leads,"

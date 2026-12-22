@@ -80,7 +80,7 @@ export const products = {
       'Leads matched to your projects and budget',
       'Leads open in your portal as they arrive',
       'Call, WhatsApp or copy to your CRM in one click',
-      'Report a bad lead and get your credits back',
+      'New lead alerts by email and WhatsApp',
     ],
   },
   campaigns: {
